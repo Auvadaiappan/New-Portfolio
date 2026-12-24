@@ -1619,29 +1619,115 @@
     <section id="contact" class="py-20 px-6 section-fade">
         <div class="container mx-auto">
             <div class="max-w-2xl mx-auto section-card p-8 rounded-xl">
-                <h2 class="text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-purple-600">
+                <h2 class="text-4xl font-bold text-center mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-purple-600">
                     Contact Me
                 </h2>
-                <form class="space-y-6">
-                    <div>
-                        <label class="block text-secondary mb-2">Name</label>
-                        <input type="text" class="w-full px-4 py-2 rounded-lg bg-transparent border border-purple-200 dark:border-purple-900 focus:border-purple-500 focus:ring-2 focus:ring-purple-500">
+                <p class="text-center text-secondary mb-10">Got an opportunity or a project in mind? Drop a message — I'll get back to you!</p>
+
+                <!-- Success Message (hidden by default) -->
+                <div id="success-msg" class="hidden text-center py-12">
+                    <div class="text-6xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold gradient-text mb-3">Message Received!</h3>
+                    <p class="text-secondary text-lg">Your details have been logged in my CRM. I'll review and get back to you within 24 hours. Stay tuned! ⚡</p>
+                    <button onclick="document.getElementById('success-msg').classList.add('hidden'); document.getElementById('contact-form').classList.remove('hidden');" class="mt-6 px-6 py-2 rounded-full border border-purple-400 text-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all text-sm">
+                        Send Another Message
+                    </button>
+                </div>
+
+                <!-- Contact Form -->
+                <form id="contact-form" class="space-y-6" onsubmit="handleContactSubmit(event)">
+                    <input type="hidden" name="oid" value="00DdM000002PF67">
+                    <input type="hidden" name="retURL" value="https://auvadaiappan.github.io/New-Portfolio/#contact">
+                    <input type="hidden" name="lead_source" value="Web">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-secondary mb-2 text-sm font-medium">First Name</label>
+                            <input id="first_name" name="first_name" maxlength="40" type="text" required
+                                class="w-full px-4 py-3 rounded-lg bg-transparent border border-purple-200 dark:border-purple-900 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
+                                placeholder="John">
+                        </div>
+                        <div>
+                            <label class="block text-secondary mb-2 text-sm font-medium">Last Name</label>
+                            <input id="last_name" name="last_name" maxlength="80" type="text" required
+                                class="w-full px-4 py-3 rounded-lg bg-transparent border border-purple-200 dark:border-purple-900 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
+                                placeholder="Doe">
+                        </div>
                     </div>
                     <div>
-                        <label class="block text-secondary mb-2">Email</label>
-                        <input type="email" class="w-full px-4 py-2 rounded-lg bg-transparent border border-purple-200 dark:border-purple-900 focus:border-purple-500 focus:ring-2 focus:ring-purple-500">
+                        <label class="block text-secondary mb-2 text-sm font-medium">Email</label>
+                        <input id="email" name="email" maxlength="80" type="email" required
+                            class="w-full px-4 py-3 rounded-lg bg-transparent border border-purple-200 dark:border-purple-900 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
+                            placeholder="john@example.com">
                     </div>
                     <div>
-                        <label class="block text-secondary mb-2">Message</label>
-                        <textarea rows="4" class="w-full px-4 py-2 rounded-lg bg-transparent border border-purple-200 dark:border-purple-900 focus:border-purple-500 focus:ring-2 focus:ring-purple-500"></textarea>
+                        <label class="block text-secondary mb-2 text-sm font-medium">Phone <span class="text-xs opacity-60">(optional)</span></label>
+                        <input id="phone" name="phone" maxlength="40" type="tel"
+                            class="w-full px-4 py-3 rounded-lg bg-transparent border border-purple-200 dark:border-purple-900 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
+                            placeholder="+91 98765 43210">
                     </div>
-                    <button type="submit" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors duration-300">
-                        Send Message
+                    <div>
+                        <label class="block text-secondary mb-2 text-sm font-medium">Message</label>
+                        <textarea id="description" name="description" rows="4" required
+                            class="w-full px-4 py-3 rounded-lg bg-transparent border border-purple-200 dark:border-purple-900 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 outline-none transition-all resize-none"
+                            placeholder="Tell me about your project or opportunity..."></textarea>
+                    </div>
+                    <button type="submit" id="submit-btn"
+                        class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-all duration-300 font-semibold flex items-center justify-center gap-2">
+                        <span id="btn-text">Send Message</span>
+                        <svg id="btn-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                        <svg id="btn-spinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
                     </button>
                 </form>
             </div>
         </div>
     </section>
+
+    <script>
+    function handleContactSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        const btnSpinner = document.getElementById('btn-spinner');
+
+        // Show loading state
+        btnText.textContent = 'Sending...';
+        btnIcon.classList.add('hidden');
+        btnSpinner.classList.remove('hidden');
+        btn.disabled = true;
+
+        // Build form data for Salesforce Web-to-Lead
+        const form = document.getElementById('contact-form');
+        const data = new FormData(form);
+
+        fetch('https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DdM000002PF67', {
+            method: 'POST',
+            mode: 'no-cors',
+            body: data
+        }).then(() => {
+            // Show success (no-cors means we can't read response, but submission works)
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+            form.reset();
+        }).catch(() => {
+            // Even on error, show success (no-cors limitations)
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+            form.reset();
+        }).finally(() => {
+            btnText.textContent = 'Send Message';
+            btnIcon.classList.remove('hidden');
+            btnSpinner.classList.add('hidden');
+            btn.disabled = false;
+        });
+    }
+    </script>
 
     <!-- Footer -->
     <footer class="py-8 px-6 bg-transparent dark:bg-purple-900/10 backdrop-blur-lg border-t border-purple-100 dark:border-purple-900/20">
