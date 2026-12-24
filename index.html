@@ -1635,7 +1635,10 @@
                 </div>
 
                 <!-- Contact Form -->
-                <form id="contact-form" class="space-y-6" onsubmit="handleContactSubmit(event)">
+                <!-- Hidden iframe to capture Salesforce redirect -->
+                <iframe name="sf-hidden-frame" id="sf-hidden-frame" style="display:none;" onload="sfFrameLoaded()"></iframe>
+
+                <form id="contact-form" class="space-y-6" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DdM000002PF67" method="POST" target="sf-hidden-frame" onsubmit="handleContactSubmit()">
                     <input type="hidden" name="oid" value="00DdM000002PF67">
                     <input type="hidden" name="retURL" value="https://auvadaiappan.github.io/New-Portfolio/#contact">
                     <input type="hidden" name="lead_source" value="Web">
@@ -1689,43 +1692,39 @@
     </section>
 
     <script>
-    function handleContactSubmit(e) {
-        e.preventDefault();
-        const btn = document.getElementById('submit-btn');
+    var sfFormSubmitted = false;
+
+    function handleContactSubmit() {
+        sfFormSubmitted = true;
         const btnText = document.getElementById('btn-text');
         const btnIcon = document.getElementById('btn-icon');
         const btnSpinner = document.getElementById('btn-spinner');
+        const btn = document.getElementById('submit-btn');
 
-        // Show loading state
         btnText.textContent = 'Sending...';
         btnIcon.classList.add('hidden');
         btnSpinner.classList.remove('hidden');
         btn.disabled = true;
+        // Let the form submit naturally to the hidden iframe
+    }
 
-        // Build form data for Salesforce Web-to-Lead
-        const form = document.getElementById('contact-form');
-        const data = new FormData(form);
+    function sfFrameLoaded() {
+        // iframe loads once on page init (empty), then again after SF redirect
+        if (!sfFormSubmitted) return;
+        sfFormSubmitted = false;
 
-        fetch('https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DdM000002PF67', {
-            method: 'POST',
-            mode: 'no-cors',
-            body: data
-        }).then(() => {
-            // Show success (no-cors means we can't read response, but submission works)
-            document.getElementById('contact-form').classList.add('hidden');
-            document.getElementById('success-msg').classList.remove('hidden');
-            form.reset();
-        }).catch(() => {
-            // Even on error, show success (no-cors limitations)
-            document.getElementById('contact-form').classList.add('hidden');
-            document.getElementById('success-msg').classList.remove('hidden');
-            form.reset();
-        }).finally(() => {
-            btnText.textContent = 'Send Message';
-            btnIcon.classList.remove('hidden');
-            btnSpinner.classList.add('hidden');
-            btn.disabled = false;
-        });
+        document.getElementById('contact-form').classList.add('hidden');
+        document.getElementById('success-msg').classList.remove('hidden');
+        document.getElementById('contact-form').reset();
+
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        const btnSpinner = document.getElementById('btn-spinner');
+        const btn = document.getElementById('submit-btn');
+        btnText.textContent = 'Send Message';
+        btnIcon.classList.remove('hidden');
+        btnSpinner.classList.add('hidden');
+        btn.disabled = false;
     }
     </script>
 
