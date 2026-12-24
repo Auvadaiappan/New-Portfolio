@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ajith</title>
     <link rel="shortcut icon" type="image/png" href="./images/man.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -18,45 +15,40 @@
     <style>
         /* Theme Variables */
         :root {
-            --bg-primary: #f4f6fb;
+            --bg-primary: #f8faff;
             --bg-secondary: #ffffff;
-            --text-primary: #1a1340;
-            --text-secondary: #5a4a8a;
-            --glass-bg: rgba(255, 255, 255, 0.6);
-            --glass-border: rgba(107, 79, 187, 0.12);
-            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-primary: #2d1b69;
+            --text-secondary: #6b4fbb;
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(107, 79, 187, 0.15);
+            --card-bg: rgba(255, 255, 255, 0.7);
             --purple-primary: #6b4fbb;
             --purple-secondary: #8b6ff3;
-            --purple-gradient: linear-gradient(135deg, #6b4fbb 0%, #8b6ff3 100%);
-            --teal-primary: #0ea5a0;
-            --teal-secondary: #14b8b3;
-            --teal-gradient: linear-gradient(135deg, #0ea5a0 0%, #14b8b3 100%);
-            --accent-gradient: linear-gradient(135deg, #6b4fbb 0%, #0ea5a0 100%);
+            --purple-gradient: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-secondary) 100%);
             --shadow-color: rgba(107, 79, 187, 0.1);
-            --hover-bg: rgba(107, 79, 187, 0.04);
+            --hover-bg: rgba(107, 79, 187, 0.05);
         }
 
         /* Dark mode variables */
         .dark {
-            --bg-primary: #0f0d1a;
-            --bg-secondary: #16122a;
-            --text-primary: #f0eeff;
-            --text-secondary: #a89fd4;
-            --glass-bg: rgba(107, 79, 187, 0.08);
-            --glass-border: rgba(107, 79, 187, 0.18);
-            --card-bg: rgba(22, 18, 42, 0.9);
-            --shadow-color: rgba(107, 79, 187, 0.25);
-            --hover-bg: rgba(107, 79, 187, 0.12);
+            --bg-primary: #1a1625;
+            --bg-secondary: #110f1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b4a5e0;
+            --glass-bg: rgba(107, 79, 187, 0.1);
+            --glass-border: rgba(107, 79, 187, 0.2);
+            --card-bg: rgba(107, 79, 187, 0.05);
+            --shadow-color: rgba(107, 79, 187, 0.2);
+            --hover-bg: rgba(107, 79, 187, 0.15);
         }
 
         body {
-            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
-            transition: background-color 0.3s ease, color 0.3s ease;
-            background-image:
-                radial-gradient(ellipse at 80% 0%, rgba(107, 79, 187, 0.07) 0%, transparent 55%),
-                radial-gradient(ellipse at 20% 100%, rgba(14, 165, 160, 0.06) 0%, transparent 55%);
+            transition: all 0.3s ease;
+            background-image: 
+                radial-gradient(circle at 100% 0%, rgba(107, 79, 187, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(139, 111, 243, 0.08) 0%, transparent 50%);
         }
 
         .glass {
@@ -108,154 +100,11 @@
         }
 
         .section-subtitle {
-            color: var(--teal-primary);
-            font-size: 0.8rem;
-            margin-bottom: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 700;
-            font-family: 'Inter', sans-serif;
-        }
-
-        /* Stats bar */
-        .stat-item {
-            text-align: center;
-            padding: 1.5rem 2rem;
-        }
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1;
-        }
-        .stat-label {
-            font-size: 0.8rem;
+            color: var(--purple-primary);
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: var(--text-secondary);
-            margin-top: 0.4rem;
-            font-weight: 500;
-        }
-
-        /* Timeline styles */
-        .timeline {
-            position: relative;
-            padding-left: 2rem;
-        }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--accent-gradient);
-            border-radius: 2px;
-        }
-        .timeline-item {
-            position: relative;
-            padding: 2rem 2rem 2rem 2.5rem;
-            margin-bottom: 1.5rem;
-            background: var(--card-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 1.25rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 12px var(--shadow-color);
-        }
-        .timeline-item:hover {
-            transform: translateX(6px);
-            box-shadow: 0 8px 30px var(--shadow-color);
-            border-color: rgba(107, 79, 187, 0.3);
-        }
-        .timeline-dot {
-            position: absolute;
-            left: -2.65rem;
-            top: 2rem;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--purple-gradient);
-            border: 3px solid var(--bg-primary);
-            box-shadow: 0 0 0 2px var(--purple-primary);
-        }
-        .timeline-dot.teal {
-            background: var(--teal-gradient);
-            box-shadow: 0 0 0 2px var(--teal-primary);
-        }
-        .timeline-company {
-            font-size: 0.85rem;
-            color: var(--teal-primary);
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-        .timeline-role {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin: 0.2rem 0;
-        }
-        .timeline-date {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            background: var(--hover-bg);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            border: 1px solid var(--glass-border);
-        }
-
-        /* Pill skills */
-        .skill-group {
-            margin-bottom: 2.5rem;
-        }
-        .skill-group-title {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            color: var(--teal-primary);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .skill-group-title::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--glass-border);
-        }
-        .pill-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-        .skill-pill {
-            padding: 0.45rem 1rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            border: 1px solid var(--glass-border);
-            background: var(--card-bg);
-            color: var(--text-primary);
-            transition: all 0.2s ease;
-            cursor: default;
-        }
-        .skill-pill:hover {
-            border-color: var(--purple-primary);
-            background: rgba(107, 79, 187, 0.08);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(107, 79, 187, 0.15);
-        }
-        .skill-pill.teal:hover {
-            border-color: var(--teal-primary);
-            background: rgba(14, 165, 160, 0.08);
-            box-shadow: 0 4px 12px rgba(14, 165, 160, 0.15);
         }
 
         .skill-category {
@@ -889,26 +738,6 @@
                 </div>
             </div>
             
-            <!-- Stats Bar -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mb-10">
-                <div class="glass stat-item rounded-2xl">
-                    <div class="stat-number">2+</div>
-                    <div class="stat-label">Years Exp</div>
-                </div>
-                <div class="glass stat-item rounded-2xl">
-                    <div class="stat-number">7x</div>
-                    <div class="stat-label">Certified</div>
-                </div>
-                <div class="glass stat-item rounded-2xl">
-                    <div class="stat-number">15+</div>
-                    <div class="stat-label">Projects</div>
-                </div>
-                <div class="glass stat-item rounded-2xl">
-                    <div class="stat-number">50+</div>
-                    <div class="stat-label">LWCs Built</div>
-                </div>
-            </div>
-
             <div class="flex justify-center space-x-6">
                 <a href="#contact" class="px-8 py-3 rounded-full bg-purple-600 text-white hover:bg-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-purple-500/50">Contact Me</a>
                 <a href="https://drive.google.com/file/d/1uFQmunoZIPr84uLyWtzAXlkJq72dCGrB/view?usp=sharing" target="_blank" class="px-8 py-3 rounded-full bg-purple-600 text-white hover:bg-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-purple-500/50 flex items-center">
@@ -955,79 +784,173 @@
     <!-- Skills Section -->
     <section id="skills" class="py-20 px-6 section-fade">
         <div class="section-container">
-            <div class="section-title-wrapper">
+            <div class="section-title-wrapper relative">
+                <!-- Codey next to Skills title -->
+                <div class="absolute -top-10 -right-10 hidden lg:block">
+                    <img src="images/CODEY.png" alt="Codey" class="w-24 h-24 float">
+                </div>
                 <p class="section-subtitle">What I Do Best</p>
                 <h2 class="section-title">Technical Expertise</h2>
-            </div>
-            <div class="max-w-4xl mx-auto glass p-8 rounded-2xl">
-
-                <div class="skill-group">
-                    <div class="skill-group-title">⚡ Salesforce Development</div>
-                    <div class="pill-grid">
-                        <span class="skill-pill">Lightning Web Components (LWC)</span>
-                        <span class="skill-pill">Apex & Trigger Frameworks</span>
-                        <span class="skill-pill">Aura Components</span>
-                        <span class="skill-pill">Visualforce Pages</span>
-                        <span class="skill-pill">Queueable / Batchable / Schedulable</span>
-                        <span class="skill-pill">SOQL & SOSL</span>
-                        <span class="skill-pill">Custom Objects & Fields</span>
-                        <span class="skill-pill">Validation Rules</span>
-                        <span class="skill-pill">Page Layouts</span>
-                        <span class="skill-pill">Test Classes</span>
-                    </div>
                 </div>
 
-                <div class="skill-group">
-                    <div class="skill-group-title">🔗 Integrations</div>
-                    <div class="pill-grid">
-                        <span class="skill-pill teal">REST & SOAP APIs</span>
-                        <span class="skill-pill teal">Platform Events</span>
-                        <span class="skill-pill teal">SAP Integration</span>
-                        <span class="skill-pill teal">WhatsApp Business API</span>
-                        <span class="skill-pill teal">Twilio SMS</span>
-                        <span class="skill-pill teal">Razorpay & PayU</span>
-                        <span class="skill-pill teal">Bayut & Property Finder</span>
-                        <span class="skill-pill teal">OpenCTI / Tata CTI / 360 CTI</span>
+            <!-- Salesforce Development Skills -->
+            <div class="skill-category relative">
+                <!-- Einstein near Salesforce Development -->
+                <div class="absolute -left-16 top-0 hidden lg:block">
+                    <img src="images/EINSTEIN.png" alt="Einstein" class="w-28 h-28 float">
+                </div>
+                <h3 class="category-title">Salesforce Development</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="sf-logo skill-icon mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="w-16 h-16 mx-auto">
+                                <path fill="#6b4fbb" d="M9.3,26.5c0.2,0.2,0.3,0.2,0.5,0.2c0.2,0,0.4-0.1,0.5-0.2c0.2-0.2,0.2-0.3,0.2-0.5s-0.1-0.4-0.2-0.5 c-0.2-0.2-0.3-0.2-0.5-0.2c-0.2,0-0.4,0.1-0.5,0.2c-0.2,0.2-0.2,0.3-0.2,0.5S9.2,26.4,9.3,26.5z M39.4,24.9 c-0.2-0.2-0.3-0.2-0.5-0.2s-0.4,0.1-0.5,0.2c-0.2,0.2-0.2,0.3-0.2,0.5s0.1,0.4,0.2,0.5c0.2,0.2,0.3,0.2,0.5,0.2s0.4-0.1,0.5-0.2 c0.2-0.2,0.2-0.3,0.2-0.5S39.5,25,39.4,24.9z M24.5,12.5c-0.2-0.2-0.3-0.2-0.5-0.2s-0.4,0.1-0.5,0.2c-0.2,0.2-0.2,0.3-0.2,0.5 s0.1,0.4,0.2,0.5c0.2,0.2,0.3,0.2,0.5,0.2s0.4-0.1,0.5-0.2c0.2-0.2,0.2-0.3,0.2-0.5S24.6,12.6,24.5,12.5z M24.5,34.9 c-0.2-0.2-0.3-0.2-0.5-0.2s-0.4,0.1-0.5,0.2c-0.2,0.2-0.2,0.3-0.2,0.5s0.1,0.4,0.2,0.5c0.2,0.2,0.3,0.2,0.5,0.2s0.4-0.1,0.5-0.2 c0.2-0.2,0.2-0.3,0.2-0.5S24.6,35,24.5,34.9z M24,4C12.9,4,4,12.9,4,24s8.9,20,20,20s20-8.9,20-20S35.1,4,24,4z M24,41.5 c-9.6,0-17.5-7.9-17.5-17.5S14.4,6.5,24,6.5s17.5,7.9,17.5,17.5S33.6,41.5,24,41.5z"/>
+                                <path fill="#6b4fbb" d="M24,16.5c-4.1,0-7.5,3.4-7.5,7.5s3.4,7.5,7.5,7.5s7.5-3.4,7.5-7.5S28.1,16.5,24,16.5z M24,29 c-2.8,0-5-2.2-5-5s2.2-5,5-5s5,2.2,5,5S26.8,29,24,29z"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Core Platform</h3>
+                        <p class="skill-description">Expert in Salesforce platform architecture and customization</p>
                     </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Lightning Web Components</h3>
+                        <p class="skill-description">Building modern, responsive UI components with LWC</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Apex Development</h3>
+                        <p class="skill-description">Server-side logic and complex business processes</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Aura Framework</h3>
+                        <p class="skill-description">Legacy component development and maintenance</p>
                 </div>
 
-                <div class="skill-group">
-                    <div class="skill-group-title">🤖 AI & Automation</div>
-                    <div class="pill-grid">
-                        <span class="skill-pill">Agentforce</span>
-                        <span class="skill-pill">Einstein AI</span>
-                        <span class="skill-pill">Screen Flows</span>
-                        <span class="skill-pill">Trigger Flows</span>
-                        <span class="skill-pill">Auto-launched Flows</span>
-                        <span class="skill-pill">Claude Code (Multi-Agent AI)</span>
+                    <!-- Adding Visualforce -->
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Visualforce</h3>
+                        <p class="skill-description">Classic Salesforce page development</p>
                     </div>
                 </div>
-
-                <div class="skill-group">
-                    <div class="skill-group-title">☁️ Salesforce Products</div>
-                    <div class="pill-grid">
-                        <span class="skill-pill teal">Experience Cloud</span>
-                        <span class="skill-pill teal">Field Service</span>
-                        <span class="skill-pill teal">Sales Cloud</span>
-                        <span class="skill-pill teal">Service Cloud</span>
-                        <span class="skill-pill teal">Data Cloud (360)</span>
-                        <span class="skill-pill teal">Rootstock ERP</span>
-                    </div>
                 </div>
 
-                <div class="skill-group">
-                    <div class="skill-group-title">🔧 Admin & DevOps</div>
-                    <div class="pill-grid">
-                        <span class="skill-pill">Permission Sets & Profiles</span>
-                        <span class="skill-pill">Sharing Rules & Role Hierarchy</span>
-                        <span class="skill-pill">Approval Processes</span>
-                        <span class="skill-pill">Salesforce CLI</span>
-                        <span class="skill-pill">Data Loader</span>
-                        <span class="skill-pill">Sandbox Management</span>
-                        <span class="skill-pill">Data Migration</span>
+            <!-- Integration & Development -->
+            <div class="skill-category relative">
+                <!-- Appy near Integration section -->
+                <div class="absolute -left-16 top-0 hidden lg:block">
+                    <img src="images/APPY.png" alt="Appy" class="w-28 h-28 float">
+                </div>
+                <h3 class="category-title">Integration & Development</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">API Integration</h3>
+                        <p class="skill-description">REST, SOAP APIs, and third-party integrations</p>
                     </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Data Migration</h3>
+                        <p class="skill-description">ETL processes and data transformation</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Security</h3>
+                        <p class="skill-description">Data security, sharing rules, and permissions</p>
                 </div>
 
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Analytics</h3>
+                        <p class="skill-description">Reports, Dashboards, and Einstein Analytics</p>
+                    </div>
+                </div>
+                </div>
+
+            <!-- AI & Automation -->
+            <div class="skill-category relative">
+                <!-- Ruth near AI section -->
+                <div class="absolute -right-16 top-0 hidden lg:block">
+                    <img src="images/RUTH.png" alt="Ruth" class="w-28 h-28 float">
+                </div>
+                <h3 class="category-title">AI & Automation</h3>
+                <div class="skills-grid">
+                    <!-- Adding Agentforce first -->
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <img src="assets/agentforce.svg" alt="Agentforce" class="w-16 h-16 mx-auto mb-6 text-purple-500">
+                        </div>
+                        <h3 class="skill-title">Agentforce</h3>
+                        <p class="skill-description">AI-powered agent assistance and automation</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <img src="assets/einstien.svg" alt="Einstein AI" class="w-16 h-16 mx-auto mb-6 text-purple-500">
+                        </div>
+                        <h3 class="skill-title">Einstein AI</h3>
+                        <p class="skill-description">AI-powered automation and predictions</p>
+                </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Process Automation</h3>
+                        <p class="skill-description">Flows, Process Builder, and Workflows</p>
+                </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="skill-title">Custom Solutions</h3>
+                        <p class="skill-description">Tailored automation and business logic</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1036,71 +959,87 @@
     <section id="experience" class="py-20 px-6 section-fade relative">
         <div class="section-container">
             <div class="section-title-wrapper">
-                <p class="section-subtitle">Work History</p>
+                <p class="section-subtitle text-purple-600 dark:text-white">Work History</p>
                 <h2 class="section-title">Professional Experience</h2>
             </div>
-            <div class="max-w-3xl mx-auto">
-            <div class="timeline">
+            <div class="max-w-4xl mx-auto space-y-8">
 
                 <!-- Rootstock -->
-                <div class="timeline-item">
-                    <div class="timeline-dot teal"></div>
-                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
-                        <div>
-                            <div class="timeline-company">Rootstock Software · Bengaluru, India · Hybrid</div>
-                            <div class="timeline-role">Software Engineer – Salesforce</div>
-                        </div>
-                        <span class="timeline-date">Jul 2026 – Present</span>
-                    </div>
-                <ul class="space-y-2 mt-3 text-sm" style="color: var(--text-secondary);">
-                                <li class="flex items-start gap-2"><span style="color: var(--teal-primary); flex-shrink:0;">▸</span><span>Develop and enhance enterprise ERP Sales modules — Sales Orders, Quotations, Pricing, Customer Returns, Invoicing, and Shipments — using Apex, LWC, SOQL, Flows, and REST/SOAP APIs.</span></li>
-                                <li class="flex items-start gap-2"><span style="color: var(--teal-primary); flex-shrink:0;">▸</span><span>Built and delivered product features, enhancements, and patches — writing scalable, maintainable code aligned to enterprise standards and governor limits.</span></li>
-                                <li class="flex items-start gap-2"><span style="color: var(--teal-primary); flex-shrink:0;">▸</span><span>Investigated and resolved complex bugs and critical customer defects through RCA — minimising production downtime for enterprise clients globally.</span></li>
-                                <li class="flex items-start gap-2"><span style="color: var(--teal-primary); flex-shrink:0;">▸</span><span>Performed peer code reviews, optimised SOQL queries, and participated in full Agile ceremonies delivering Jira stories within sprint timelines.</span></li>
-                                <li class="flex items-start gap-2"><span style="color: var(--teal-primary); flex-shrink:0;">▸</span><span>Leveraged multi-agent AI development using Claude Code to accelerate coding tasks and improve delivery efficiency across sprints.</span></li>
+                <div class="experience-card">
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-purple-600 dark:text-white">Software Engineer – Salesforce</h3>
+                                    <p class="text-xl dark:text-white">Rootstock Software</p>
+                                </div>
+                                <span class="text-purple-600 dark:text-white text-lg">Jul 2026 – Present</span>
+                            </div>
+                            <ul class="space-y-4 dark:text-white text-lg">
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Develop and enhance enterprise ERP Sales modules — Sales Orders, Quotations, Pricing, Customer Returns, Invoicing, and Shipments — using Apex, LWC, SOQL, Flows, and REST/SOAP APIs.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Built and delivered new product features, enhancements, and patches — writing scalable, maintainable code aligned to enterprise standards and governor limits.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Investigated and resolved complex product bugs and critical customer defects through root cause analysis (RCA) — minimising production downtime for enterprise clients.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Performed peer code reviews — enforcing Apex and LWC best practices and maintaining code quality across the team.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Optimised SOQL queries and Apex code to improve performance, reduce governor limit consumption, and ensure scalability under high data volumes.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Participated in Agile ceremonies — sprint planning, backlog refinement, stand-ups, reviews, and retrospectives — delivering Jira stories and defects within sprint timelines.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Leveraged multi-agent AI development using Claude Code to accelerate day-to-day coding tasks — improving development speed and delivery efficiency across sprints.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Researched Agentforce and Einstein AI capabilities to assess applicability for product innovation within the ERP suite.</span></li>
                             </ul>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Levarus - Software Engineer -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
-                        <div>
-                            <div class="timeline-company">Levarus · Chennai, India · On-site</div>
-                            <div class="timeline-role">Software Engineer</div>
+                <div class="experience-card">
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-purple-600 dark:text-white">Software Engineer</h3>
+                                    <p class="text-xl dark:text-white">Levarus</p>
+                                </div>
+                                <span class="text-purple-600 dark:text-white text-lg">May 2025 – Jun 2026</span>
+                            </div>
+                            <ul class="space-y-4 dark:text-white text-lg">
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Led, mentored, and trained interns and junior developers — conducting structured Salesforce coaching and knowledge-transfer sessions.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Delivered 15+ end-to-end Salesforce implementations for clients including EMAAR (Dubai), Croyez Immigration, Le Marble, Vijay Raja Group, and Arcedior Interiors.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Architected and developed a full-scale HRMS on Salesforce Experience Cloud — including Onboarding, Attendance, Leave, Expense, Hierarchy, Information, and Exit Management modules.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Built custom Field Service solutions — Geo-Fencing module, real-time Employee Geo Tracker, and adaptive mobile components for field technicians.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Integrated payment gateways Razorpay and PayU, and property portals Bayut and Property Finder, into Salesforce for transactions and automated lead capture.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Implemented Platform Events and event-driven integrations for real-time data exchange; configured custom Objects, Fields, Validation Rules, and Page Layouts.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Built LWCs, Aura Components, Visualforce Pages, Apex Triggers, Queueable/Batchable/Schedulable classes, REST/SOAP APIs, and Flows across all deliverables.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Implemented Agentforce and Einstein AI for intelligent automation and predictive workflows across client orgs.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Executed onsite client training and go-live implementations across UAE and India; led international client calls and handled escalations end-to-end.</span></li>
+                            </ul>
                         </div>
-                        <span class="timeline-date">May 2025 – Jun 2026</span>
                     </div>
-                    <ul class="space-y-2 mt-3 text-sm" style="color: var(--text-secondary);">
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Led, mentored, and trained interns and junior developers in Salesforce development through structured coaching sessions.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Delivered 15+ end-to-end implementations for clients including EMAAR (Dubai), Croyez Immigration, Le Marble, Vijay Raja Group, and Arcedior Interiors.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Architected and developed a full-scale HRMS on Salesforce Experience Cloud — Onboarding, Attendance, Leave, Expense, Hierarchy, Information, and Exit Management.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Built custom Field Service solutions — Geo-Fencing, Employee Geo Tracker, and adaptive mobile components for field technicians.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Integrated Razorpay, PayU, Bayut, Property Finder, Platform Events, Agentforce and Einstein AI across client orgs.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Executed onsite client training and go-live implementations across UAE and India; led international calls and handled escalations end-to-end.</span></li>
-                    </ul>
                 </div>
 
                 <!-- Levarus - Junior Software Engineer -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
-                        <div>
-                            <div class="timeline-company">Levarus · Chennai, India · On-site</div>
-                            <div class="timeline-role">Junior Software Engineer</div>
+                <div class="experience-card">
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-purple-600 dark:text-white">Junior Software Engineer</h3>
+                                    <p class="text-xl dark:text-white">Levarus</p>
+                                </div>
+                                <span class="text-purple-600 dark:text-white text-lg">May 2024 – May 2025</span>
+                            </div>
+                            <ul class="space-y-4 dark:text-white text-lg">
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Sole Salesforce developer across 8–10+ client projects in real estate, banking, retail, and food & beverage — independently owning the full development lifecycle from requirements to deployment.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Engineered 50+ Lightning Web Components including a live POS system, property search & listing portal, customer onboarding, order tracking, warehouse & delivery management, and custom dashboards.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Built advanced Apex solutions — Trigger frameworks, Queueable, Batchable & Schedulable classes — handling high-volume asynchronous processing, alongside custom REST and SOAP APIs.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Architected bidirectional SAP–Salesforce integration via REST/SOAP APIs — covering order creation, invoice generation, AR invoices, AR payments, and business customer sync in real time.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Integrated WhatsApp Business API and Twilio SMS for OTP verification and automated notifications; deployed OpenCTI, Tata CTI, and 360 CTI for unified telephony inside Salesforce.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Executed large-scale migrations (Salesforce-to-Salesforce, Zoho CRM-to-Salesforce) handling lakhs of records — data mapping via Excel and metadata deployments via Salesforce CLI.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Built and configured Experience Cloud sites; administered Permission Sets, Sharing Rules, Profiles, Role Hierarchies, and Approval Processes across all client environments.</span></li>
+                                <li class="flex items-start"><svg class="w-6 h-6 text-purple-600 dark:text-purple-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Designed Screen Flows, Trigger Flows, and Auto-launched Flows to automate business processes; served as sole client-facing technical contact producing BRDs and MoMs.</span></li>
+                            </ul>
                         </div>
-                        <span class="timeline-date">May 2024 – May 2025</span>
                     </div>
-                    <ul class="space-y-2 mt-3 text-sm" style="color: var(--text-secondary);">
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Sole Salesforce developer across 8–10+ client projects in real estate, banking, retail, and food & beverage — owning the full lifecycle from requirements to deployment.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Engineered 50+ LWCs including a live POS system, property search & listing portal, customer onboarding, order tracking, warehouse & delivery management, and custom dashboards.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Built complex Apex — Trigger frameworks, Queueable, Batchable & Schedulable classes — and architected bidirectional SAP–Salesforce integration via REST/SOAP APIs.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Integrated WhatsApp, Twilio SMS, OpenCTI, Tata CTI and 360 CTI; executed Salesforce-to-Salesforce and Zoho CRM-to-Salesforce migrations handling lakhs of records.</span></li>
-                        <li class="flex items-start gap-2"><span style="color: var(--purple-primary); flex-shrink:0;">▸</span><span>Configured Experience Cloud sites, Permission Sets, Sharing Rules, Profiles, Approval Processes; deployed metadata via Salesforce CLI.</span></li>
-                    </ul>
                 </div>
 
-            </div>
             </div>
         </div>
     </section>
